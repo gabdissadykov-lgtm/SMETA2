@@ -83,6 +83,38 @@ function calculateTotals(subtotal, discountPercent, vatPercent) {
   return { subtotal, discount, discounted, vat, total: safeRound(discounted + vat) };
 }
 
+function amountInWords(amount, currency) {
+  if (currency !== "₸" || !Number.isInteger(amount) || amount < 1 || amount > 999999999) return "";
+  const ones = ["", "один", "два", "три", "четыре", "пять", "шесть", "семь", "восемь", "девять"];
+  const teens = ["десять", "одиннадцать", "двенадцать", "тринадцать", "четырнадцать", "пятнадцать", "шестнадцать", "семнадцать", "восемнадцать", "девятнадцать"];
+  const tens = ["", "", "двадцать", "тридцать", "сорок", "пятьдесят", "шестьдесят", "семьдесят", "восемьдесят", "девяносто"];
+  const hundreds = ["", "сто", "двести", "триста", "четыреста", "пятьсот", "шестьсот", "семьсот", "восемьсот", "девятьсот"];
+  function group(number, feminine = false) {
+    const words = [hundreds[Math.floor(number / 100)]];
+    const last = number % 100;
+    if (last >= 10 && last <= 19) words.push(teens[last - 10]);
+    else {
+      words.push(tens[Math.floor(last / 10)]);
+      words.push(feminine && last % 10 === 1 ? "одна" : feminine && last % 10 === 2 ? "две" : ones[last % 10]);
+    }
+    return words.filter(Boolean).join(" ");
+  }
+  function form(number, forms) {
+    const last = number % 100;
+    if (last >= 11 && last <= 14) return forms[2];
+    return number % 10 === 1 ? forms[0] : number % 10 >= 2 && number % 10 <= 4 ? forms[1] : forms[2];
+  }
+  const parts = [];
+  const millions = Math.floor(amount / 1000000);
+  const thousands = Math.floor(amount / 1000) % 1000;
+  if (millions) parts.push(group(millions), form(millions, ["миллион", "миллиона", "миллионов"]));
+  if (thousands) parts.push(group(thousands, true), form(thousands, ["тысяча", "тысячи", "тысяч"]));
+  if (amount % 1000) parts.push(group(amount % 1000));
+  parts.push("тенге");
+  const text = parts.join(" ");
+  return text[0].toUpperCase() + text.slice(1);
+}
+
 function update() {
   let subtotal = 0;
   for (const row of items.rows) {
@@ -97,6 +129,10 @@ function update() {
   document.querySelector("#discount-row").hidden = result.discount === 0;
   document.querySelector("#discounted-row").hidden = result.discounted === 0;
   document.querySelector("#vat-row").hidden = result.vat === 0;
+  const words = amountInWords(result.total, currencyInput.value);
+  const wordsRow = document.querySelector("#amount-words");
+  wordsRow.hidden = !words;
+  wordsRow.textContent = words ? `Сумма прописью: ${words}` : "";
 }
 
 function addItem(focus = true) {
@@ -264,6 +300,8 @@ function shareText() {
     if (!document.getElementById(rowId).hidden) lines.push(`${label}: ${document.getElementById(valueId).textContent}`);
   }
   lines.push(`Итого к оплате: ${document.querySelector("#total").textContent}`);
+  const wordsRow = document.querySelector("#amount-words");
+  if (!wordsRow.hidden) lines.push(wordsRow.textContent);
   const comment = document.querySelector("#comment").value.trim();
   if (comment) lines.push("", `Комментарий: ${comment}`);
   return lines.join("\n");
