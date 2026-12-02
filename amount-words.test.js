@@ -50,3 +50,29 @@ test('итоги, мгновенное обновление, WhatsApp и под�
   app.el('#currency').value='₸';app.rows.forEach(row=>row.querySelector('.price').value='');app.run('update()');assert.equal(app.el('#total').textContent,'0 ₸');assert.equal(app.el('#amount-words').hidden,true);
   app.rows[0].querySelector('.price').value='1000000000';app.run('update()');assert.equal(app.el('#amount-words').hidden,true);
 });
+
+test('полный запуск script.js: восстановленный черновик и событие ввода',()=>{
+  const elements={};
+  const el=(id)=>elements[id] ||= {value:'',textContent:'',hidden:true,dataset:{},events:{},setAttribute(){},addEventListener(k,f){this.events[k]=f;},focus(){}};
+  const items=el('#items');items.rows=[];
+  items.replaceChildren=()=>{items.rows=[];};
+  items.append=()=>{
+    const fields={};
+    const row={querySelector:s=>fields[s] ||= {value:s==='.quantity'?'1':s==='.unit'?'шт':'',textContent:'',focus(){}}};
+    items.rows.push(row);items.lastElementChild=row;
+  };
+  el('#item-template').content={cloneNode(){return {};}};
+  el('#materials').append=()=>{};
+  el('#currency').value='₸';
+  const draft={fields:{'estimate-number':'1','estimate-date':'2026-11-23',supplier:'Магазин',client:'Клиент',comment:'Оплата','discount':'0','vat':'0','currency':'₸'},positions:[{name:'Краска',quantity:'1',price:'15000',unit:'ведро'}]};
+  const context={document:{documentElement:el('root'),querySelector:el,getElementById:id=>el('#'+id),querySelectorAll:()=>[],createElement:()=>({})},window:{addEventListener(){}},localStorage:{getItem:k=>k==='smeta-draft-v1'?JSON.stringify(draft):null,setItem(){}},setTimeout,clearTimeout};
+  vm.createContext(context);vm.runInContext(source,context);
+  assert.equal(el('#total').textContent,'15 000 ₸');
+  assert.equal(el('#amount-words').textContent,'Сумма прописью: Пятнадцать тысяч тенге');
+  assert.equal(el('#amount-words').hidden,false);
+  items.rows[0].querySelector('.quantity').value='2';
+  items.events.input({target:{matches:()=>false}});
+  assert.equal(el('#total').textContent,'30 000 ₸');
+  assert.equal(el('#amount-words').textContent,'Сумма прописью: Тридцать тысяч тенге');
+  el('#currency').value='$';el('#currency').events.change();assert.equal(el('#amount-words').hidden,true);
+});
