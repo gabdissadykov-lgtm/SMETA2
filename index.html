@@ -1,108 +1,203 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" class="font-sans text-on-surface bg-page scheme-light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Сметчик магазина МЕГАСТРОЙ</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style type="text/tailwindcss">
-    @theme {
+    @theme static {
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --color-primary: #005bb5;
+      --color-on-primary: #ffffff;
+      --color-primary-hover: #004b96;
+      --color-primary-container: #edf5ff;
+      --color-surface: #ffffff;
+      --color-surface-container: #f5f5f7;
+      --color-page: #f5f5f7;
+      --color-on-surface: #1d1d1f;
+      --color-on-surface-variant: #5e5e67;
+      --color-outline: #74777f;
+      --color-outline-variant: #dcdce1;
+      --color-error: #b4232b;
+      --color-error-hover: #951c23;
+      --color-on-error: #ffffff;
+      --color-switch: #b9b9c0;
+      --color-switch-thumb: #ffffff;
+      --color-print-ink: #000000;
+      --color-print-paper: #ffffff;
+      --color-print-outline: #999999;
+      --radius-xs: 4px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 28px;
+      --shadow-level-1: 0 1px 3px #0000001f, 0 1px 2px #0000000f;
+      --shadow-level-2: 0 4px 12px #00000014, 0 1px 3px #0000000a;
+      --text-display: clamp(42px, 6.5vw, 76px);
+      --text-display--line-height: 1.04;
+      --text-display--letter-spacing: -.055em;
+      --text-display--font-weight: 650;
+      --text-display-mobile: clamp(40px, 9vw, 60px);
+      --text-headline: 30px;
+      --text-headline--line-height: 1.2;
+      --text-headline--letter-spacing: -.035em;
+      --text-headline--font-weight: 650;
+      --text-headline-mobile: 26px;
+      --text-title: 24px;
+      --text-title--line-height: 1.2;
+      --text-title--letter-spacing: -.035em;
+      --text-title--font-weight: 650;
+      --text-body: 14px;
+      --text-body--line-height: 1.5;
+      --text-body-large: 18px;
+      --text-body-large--line-height: 1.65;
+      --text-body-medium: 16px;
+      --text-body-small: 13px;
+      --text-label: 14px;
+      --text-label--line-height: 1.4;
+      --text-label--font-weight: 550;
+      --text-label-small: 12px;
+      --text-caption: 11px;
+      --text-kicker: 10px;
+      --text-brand: 15px;
+      --text-mark: 17px;
+      --text-total: clamp(24px, 3vw, 32px);
+      --text-total--line-height: 1.2;
+      --text-total--font-weight: 650;
+      --text-total--letter-spacing: -.045em;
+      --background-image-wall: repeating-linear-gradient(90deg, transparent 0 63px, #8e8c8910 64px, transparent 65px 128px), linear-gradient(90deg, #e5e4e1, #eeedeb 60%, #e7e6e3);
+      --background-image-sconce: linear-gradient(90deg, #707174, #dbdbda 35%, #a5a5a6 65%, #727377);
+      --background-image-sconce-mount: linear-gradient(90deg, #56575a, #aaa9a6, #67686a);
+      --background-image-glow: radial-gradient(ellipse at 50% 50%, #ffe3a575, #f4b35b20 44%, transparent 70%);
+      --background-image-beam: linear-gradient(180deg, transparent, #ffda982b 30%, #ffe9bfa8 48%, transparent 49% 51%, #ffe9bfa8 52%, #ffda982b 70%, transparent);
+      --color-panel-border: #ffffff80;
+      --color-panel-outline: #b4b1ad40;
+      --shadow-wall: inset -12px 0 24px #34291e14;
+      --shadow-panel: inset 1px 1px 3px #fff9, 2px 2px 6px #53432c18;
+      --shadow-sconce: inset 1px 0 1px #fff6, 4px 6px 10px #221b2330;
+      --shadow-mount: 6px 8px 14px #241b2340;
+    }
+    @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+    @media screen {
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --color-primary: #a8c7fa;
+        --color-on-primary: #062e6f;
+        --color-primary-hover: #c2d7ff;
+        --color-primary-container: #202f43;
+        --color-surface: #1d1d20;
+        --color-surface-container: #26262a;
+        --color-page: #141416;
+        --color-on-surface: #f5f5f7;
+        --color-on-surface-variant: #b9b9c2;
+        --color-outline: #92929d;
+        --color-outline-variant: #38383e;
+        --color-error: #ffb4ab;
+        --color-error-hover: #ffd2cc;
+        --color-on-error: #5c0008;
+        --background-image-wall: repeating-linear-gradient(90deg, transparent 0 63px, #ffffff04 64px, transparent 65px 128px), linear-gradient(90deg, #202022, #2a2a2d 60%, #1c1c1e);
+        --color-panel-border: #ffffff08;
+        --color-panel-outline: #00000055;
+        --shadow-panel: inset 1px 1px 2px #ffffff05;
+        --shadow-sconce: inset 1px 0 1px #fff6, 0 -4px 12px #ffd28a90, 0 4px 12px #ffd28a90;
+      }
     }
   </style>
-  <link rel="stylesheet" href="styles.css?v=20261123-words-2">
+  <link rel="stylesheet" href="styles.css?v=20261202-tailwind-1">
   <script src="script.js?v=20261123-words-2" defer></script>
   <script src="material-calculator.js?v=20261123-words-2" defer></script>
 </head>
-<body>
-  <div class="apartment-wall wall-left" aria-hidden="true"><div class="wall-panel"></div><div class="sconce"><span class="sconce-glow"></span><span class="sconce-body"></span></div></div>
-  <div class="apartment-wall wall-right" aria-hidden="true"><div class="wall-panel"></div><div class="sconce"><span class="sconce-glow"></span><span class="sconce-body"></span></div></div>
-  <main>
-    <div class="theme-toolbar"><a class="wordmark" href="#estimate-card" aria-label="МЕГАСТРОЙ — перейти к смете"><span class="brand-mark" aria-hidden="true">М</span>МЕГАСТРОЙ<span class="brand-caption">Сметчик</span></a><button type="button" id="theme-toggle" aria-pressed="false"><span class="theme-indicator" aria-hidden="true"></span><span id="theme-label">Тёмный режим</span></button></div>
-    <header class="hero"><p class="eyebrow">МАТЕРИАЛЫ. РАСЧЁТ. РЕЗУЛЬТАТ.</p><h1>Большие планы.<br><span>Ясная смета.</span></h1><p>Всё для вашего ремонта — в одном расчёте.<br>Выберите материалы. Добавьте детали. Сохраните PDF.</p><div class="hero-details"><span>20 материалов в каталоге</span><span>Черновик в браузере</span><span>PDF для клиента</span></div></header>
-    <button type="button" id="open-calculator" aria-expanded="false" aria-controls="material-calculator"><span class="calculator-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 6h8M8 11h2m4 0h2m-8 4h2m4 0h2m-8 4h2m4 0h2"/></svg></span><span class="calculator-launcher-text"><strong>Рассчитать количество материалов</strong><small>От размеров комнаты — к списку покупок.</small></span><span class="launcher-arrow" aria-hidden="true">↗</span></button>
-    <section id="material-calculator" class="card calculator" aria-labelledby="calculator-title" hidden>
-      <h2 id="calculator-title">Сколько материалов нужно?</h2>
-      <p class="calculator-note">Расчёт по размерам и заданным нормам. Нормы расхода берите с упаковки выбранной марки: значения-примеры не являются универсальными. Раскладка ниже прямая, без повторного использования обрезков.</p>
-      <div class="calculator-grid">
-        <label>Материал<select id="calc-type"></select></label>
-        <label>Поверхность<select id="calc-surface"><option value="walls">Все стены</option><option value="floor">Пол</option><option value="ceiling">Потолок</option></select></label>
-        <label>Длина комнаты, м<input id="calc-length" type="text" inputmode="decimal" placeholder="4"></label>
-        <label>Ширина комнаты, м<input id="calc-width" type="text" inputmode="decimal" placeholder="3"></label>
-        <label>Высота комнаты, м<input id="calc-height" type="text" inputmode="decimal" placeholder="2,7"></label>
-        <label>Запас, %<input id="calc-reserve" type="text" inputmode="decimal" value="10"></label>
+<body class="[&amp;_.print-value]:hidden m-0 min-h-screen bg-page leading-normal [&amp;_[hidden]]:hidden! [&amp;_:focus-visible]:outline-2 [&amp;_:focus-visible]:outline-primary [&amp;_:focus-visible]:outline-offset-4">
+  <div class="apartment-wall wall-left hidden min-[1320px]:block fixed top-0 bottom-0 w-[max(0px,calc((100vw_-_1100px)/2))] pointer-events-none overflow-hidden bg-wall left-0 shadow-wall" aria-hidden="true"><div class="wall-panel absolute inset-y-[52px] inset-x-5 border border-panel-border outline outline-panel-outline outline-offset-[5px] shadow-panel"></div><div class="sconce absolute top-[33vh] left-1/2 w-10 h-28 -translate-x-1/2 before:content-[&#x27;&#x27;] before:absolute before:w-[22px] before:h-[88px] before:left-3 before:top-5 before:bg-sconce-mount before:rounded-sm before:shadow-mount after:content-[&#x27;&#x27;] after:absolute after:inset-y-[-110px] after:inset-x-[-50px] after:opacity-0 after:bg-beam after:[clip-path:polygon(0_0,100%_0,60%_49%,60%_51%,100%_100%,0_100%,40%_51%,40%_49%)] dark:after:opacity-100 motion-safe:after:transition-opacity"><span class="sconce-glow absolute inset-y-[-160px] inset-x-[-110px] opacity-0 bg-glow dark:opacity-100 motion-safe:transition-opacity"></span><span class="sconce-body absolute inset-y-0 inset-x-[7px] rounded-xs bg-sconce shadow-sconce"></span></div></div>
+  <div class="apartment-wall wall-right hidden min-[1320px]:block fixed top-0 bottom-0 w-[max(0px,calc((100vw_-_1100px)/2))] pointer-events-none overflow-hidden bg-wall right-0 -scale-x-100 shadow-wall" aria-hidden="true"><div class="wall-panel absolute inset-y-[52px] inset-x-5 border border-panel-border outline outline-panel-outline outline-offset-[5px] shadow-panel"></div><div class="sconce absolute top-[33vh] left-1/2 w-10 h-28 -translate-x-1/2 before:content-[&#x27;&#x27;] before:absolute before:w-[22px] before:h-[88px] before:left-3 before:top-5 before:bg-sconce-mount before:rounded-sm before:shadow-mount after:content-[&#x27;&#x27;] after:absolute after:inset-y-[-110px] after:inset-x-[-50px] after:opacity-0 after:bg-beam after:[clip-path:polygon(0_0,100%_0,60%_49%,60%_51%,100%_100%,0_100%,40%_51%,40%_49%)] dark:after:opacity-100 motion-safe:after:transition-opacity"><span class="sconce-glow absolute inset-y-[-160px] inset-x-[-110px] opacity-0 bg-glow dark:opacity-100 motion-safe:transition-opacity"></span><span class="sconce-body absolute inset-y-0 inset-x-[7px] rounded-xs bg-sconce shadow-sconce"></span></div></div>
+  <main class="max-w-[1100px] mx-auto px-8 pb-10 relative z-1 max-[760px]:px-4 max-[760px]:pb-8">
+    <div class="theme-toolbar min-h-20 flex items-center justify-between gap-6 border-b border-outline-variant max-[760px]:min-h-18 max-[760px]:gap-2"><a class="wordmark inline-flex items-center gap-2 no-underline min-h-12 text-brand font-[750] tracking-[.04em] max-[760px]:text-label-small" href="#estimate-card" aria-label="МЕГАСТРОЙ — перейти к смете"><span class="brand-mark grid place-items-center size-8 bg-on-surface text-surface rounded-sm text-mark font-bold" aria-hidden="true">М</span>МЕГАСТРОЙ<span class="brand-caption text-on-surface-variant border-l border-outline-variant pl-4 ml-0 font-normal tracking-normal max-[760px]:hidden">Сметчик</span></a><button type="button" id="theme-toggle" aria-pressed="false" class="min-h-12 min-w-11 border border-transparent rounded-xl cursor-pointer font-[550] leading-[1.4] disabled:opacity-45 disabled:cursor-not-allowed motion-safe:transition-colors inline-flex items-center gap-2 bg-transparent text-on-surface py-2 px-0 pl-4 text-label-small"><span class="theme-indicator w-8 h-6 bg-switch rounded-lg relative dark:bg-primary after:content-[&#x27;&#x27;] after:size-4 after:bg-switch-thumb after:absolute after:top-1 after:left-1 after:rounded-sm after:shadow-level-1 dark:after:translate-x-2 motion-safe:after:transition-transform" aria-hidden="true"></span><span id="theme-label">Тёмный режим</span></button></div>
+    <header class="hero text-center pt-20 pb-14 max-[760px]:pt-14 max-[760px]:pb-10 [&amp;&gt;p:not(.eyebrow)]:text-on-surface-variant [&amp;&gt;p:not(.eyebrow)]:text-body-large [&amp;&gt;p:not(.eyebrow)]:tracking-[-.015em] [&amp;&gt;p:not(.eyebrow)]:m-0 max-[760px]:[&amp;&gt;p:not(.eyebrow)]:text-body-medium"><p class="eyebrow text-on-surface-variant text-caption font-[650] tracking-[.13em] mt-0 mb-4">МАТЕРИАЛЫ. РАСЧЁТ. РЕЗУЛЬТАТ.</p><h1 class="text-display mt-0 mb-8 max-[760px]:text-display-mobile [&amp;&gt;span]:text-on-surface-variant">Большие планы.<br><span>Ясная смета.</span></h1><p class="my-4">Всё для вашего ремонта — в одном расчёте.<br>Выберите материалы. Добавьте детали. Сохраните PDF.</p><div class="hero-details flex justify-center flex-wrap gap-x-6 gap-y-4 text-label-small text-on-surface-variant mt-8 max-[760px]:gap-x-4 max-[760px]:gap-y-2 max-[760px]:text-caption max-[760px]:mt-6 [&amp;&gt;span]:inline-flex [&amp;&gt;span]:items-center [&amp;&gt;span]:gap-2 [&amp;&gt;span]:before:content-[&#x27;✓&#x27;] [&amp;&gt;span]:before:text-primary"><span>20 материалов в каталоге</span><span>Черновик в браузере</span><span>PDF для клиента</span></div></header>
+    <button type="button" id="open-calculator" aria-expanded="false" aria-controls="material-calculator" class="min-h-12 min-w-11 border rounded-xl cursor-pointer text-label font-[550] leading-[1.4] disabled:opacity-45 disabled:cursor-not-allowed motion-safe:transition-colors flex items-center gap-4 w-full text-left text-on-surface bg-surface border-outline-variant mb-6 p-6 shadow-level-2 hover:border-primary hover:bg-primary-container max-[760px]:p-4 max-[760px]:gap-4 max-[760px]:rounded-lg"><span class="calculator-symbol grid place-items-center text-primary bg-primary-container rounded-lg w-14 h-14 shrink-0 max-[760px]:w-10 max-[760px]:h-12 max-[760px]:rounded-md [&amp;&gt;svg]:size-7" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 6h8M8 11h2m4 0h2m-8 4h2m4 0h2m-8 4h2m4 0h2"/></svg></span><span class="calculator-launcher-text grid gap-2 [&amp;&gt;strong]:text-body-medium [&amp;&gt;strong]:font-semibold [&amp;&gt;strong]:tracking-[-.02em] [&amp;&gt;small]:text-body-small [&amp;&gt;small]:font-normal [&amp;&gt;small]:text-on-surface-variant max-[760px]:[&amp;&gt;strong]:text-body max-[760px]:[&amp;&gt;small]:text-label-small"><strong>Рассчитать количество материалов</strong><small>От размеров комнаты — к списку покупок.</small></span><span class="launcher-arrow ml-auto text-primary text-title font-normal max-[760px]:text-body-large" aria-hidden="true">↗</span></button>
+    <section id="material-calculator" class="card calculator bg-surface border border-outline-variant rounded-xl p-10 shadow-level-2 max-[760px]:px-4 max-[760px]:py-6 max-[760px]:rounded-lg mb-6 [&amp;_[hidden]]:hidden!" aria-labelledby="calculator-title" hidden>
+      <h2 id="calculator-title" class="text-title mt-0 mb-6">Сколько материалов нужно?</h2>
+      <p class="calculator-note text-on-surface-variant text-label-small leading-[1.7] my-4">Расчёт по размерам и заданным нормам. Нормы расхода берите с упаковки выбранной марки: значения-примеры не являются универсальными. Раскладка ниже прямая, без повторного использования обрезков.</p>
+      <div class="calculator-grid grid grid-cols-2 gap-6 mb-6 max-[760px]:grid-cols-1">
+        <label class="grid gap-2 text-body-small leading-normal font-[550] text-on-surface">Материал<select id="calc-type" class="w-full min-h-12 min-w-11 bg-surface text-on-surface border border-outline rounded-md py-4 px-4 text-brand leading-[1.4] placeholder:text-on-surface-variant placeholder:opacity-100 hover:border-on-surface-variant motion-safe:transition-colors"></select></label>
+        <label class="grid gap-2 text-body-small leading-normal font-[550] text-on-surface">Поверхность<select id="calc-surface" class="w-full min-h-12 min-w-11 bg-surface text-on-surface border border-outline rounded-md py-4 px-4 text-brand leading-[1.4] placeholder:text-on-surface-variant placeholder:opacity-100 hover:border-on-surface-variant motion-safe:transition-colors"><option value="walls">Все стены</option><option value="floor">Пол</option><option value="ceiling">Потолок</option></select></label>
+        <label class="grid gap-2 text-body-small leading-normal font-[550] text-on-surface">Длина комнаты, м<input id="calc-length" type="text" inputmode="decimal" placeholder="4" class="w-full min-h-12 min-w-11 bg-surface text-on-surface border border-outline rounded-md py-4 px-4 text-brand leading-[1.4] placeholder:text-on-surface-variant placeholder:opacity-100 hover:border-on-surface-variant motion-safe:transition-colors"></label>
+        <label class="grid gap-2 text-body-small leading-normal font-[550] text-on-surface">Ширина комнаты, м<input id="calc-width" type="text" inputmode="decimal" placeholder="3" class="w-full min-h-12 min-w-11 bg-surface text-on-surface border border-outline rounded-md py-4 px-4 text-brand leading-[1.4] placeholder:text-on-surface-variant placeholder:opacity-100 hover:border-on-surface-variant motion-safe:transition-colors"></label>
+        <label class="grid gap-2 text-body-small leading-normal font-[550] text-on-surface">Высота комнаты, м<input id="calc-height" type="text" inputmode="decimal" placeholder="2,7" class="w-full min-h-12 min-w-11 bg-surface text-on-surface border border-outline rounded-md py-4 px-4 text-brand leading-[1.4] placeholder:text-on-surface-variant placeholder:opacity-100 hover:border-on-surface-variant motion-safe:transition-colors"></label>
+        <label class="grid gap-2 text-body-small leading-normal font-[550] text-on-surface">Запас, %<input id="calc-reserve" type="text" inputmode="decimal" value="10" class="w-full min-h-12 min-w-11 bg-surface text-on-surface border border-outline rounded-md py-4 px-4 text-brand leading-[1.4] placeholder:text-on-surface-variant placeholder:opacity-100 hover:border-on-surface-variant motion-safe:transition-colors"></label>
       </div>
-      <details id="calc-openings"><summary>Окна и двери — размеры и расположение</summary>
-        <p class="calculator-note">Стены 1 и 3 — по длине комнаты; 2 и 4 — по ширине. Расстояние слева и высота низа задаются при взгляде на стену из комнаты. Каждый проём задайте отдельно. Пересечения и выход за стену запрещены. Проёмы вычитаются из стен; двери также вычитаются из плинтуса.</p>
-        <div id="opening-list"></div><button type="button" id="add-opening">+ Окно или дверь</button>
+      <details id="calc-openings" class="border-y border-outline-variant my-6"><summary class="min-h-12 py-4 text-body font-[550] cursor-pointer">Окна и двери — размеры и расположение</summary>
+        <p class="calculator-note text-on-surface-variant text-label-small leading-[1.7] my-4">Стены 1 и 3 — по длине комнаты; 2 и 4 — по ширине. Расстояние слева и высота низа задаются при взгляде на стену из комнаты. Каждый проём задайте отдельно. Пересечения и выход за стену запрещены. Проёмы вычитаются из стен; двери также вычитаются из плинтуса.</p>
+        <div id="opening-list" class="[&amp;_.opening-row]:grid [&amp;_.opening-row]:grid-cols-2 [&amp;_.opening-row]:gap-6 [&amp;_.opening-row]:mb-6 [&amp;_.opening-row]:min-w-0 [&amp;_.opening-row]:border [&amp;_.opening-row]:border-outline-variant [&amp;_.opening-row]:rounded-lg [&amp;_.opening-row]:p-6 [&amp;_.opening-row]:bg-surface-container max-[760px]:[&amp;_.opening-row]:grid-cols-1 [&amp;_legend]:text-body-small [&amp;_legend]:text-on-surface-variant [&amp;_legend]:px-2 [&amp;_label]:grid [&amp;_label]:gap-2 [&amp;_label]:text-body-small [&amp;_label]:leading-normal [&amp;_label]:font-[550] [&amp;_label]:text-on-surface [&amp;_:is(input,select)]:w-full [&amp;_:is(input,select)]:min-h-12 [&amp;_:is(input,select)]:min-w-11 [&amp;_:is(input,select)]:bg-surface [&amp;_:is(input,select)]:text-on-surface [&amp;_:is(input,select)]:border [&amp;_:is(input,select)]:border-outline [&amp;_:is(input,select)]:rounded-md [&amp;_:is(input,select)]:py-4 [&amp;_:is(input,select)]:px-4 [&amp;_:is(input,select)]:text-brand [&amp;_:is(input,select)]:leading-[1.4] [&amp;_:is(input,select)]:placeholder:text-on-surface-variant [&amp;_:is(input,select)]:placeholder:opacity-100 [&amp;_:is(input,select)]:hover:border-on-surface-variant [&amp;_:is(input,select)]:motion-safe:transition-colors [&amp;_button]:min-h-12 [&amp;_button]:min-w-11 [&amp;_button]:border [&amp;_button]:border-transparent [&amp;_button]:rounded-xl [&amp;_button]:py-4 [&amp;_button]:px-6 [&amp;_button]:cursor-pointer [&amp;_button]:text-label [&amp;_button]:font-[550] [&amp;_button]:leading-[1.4] [&amp;_button]:disabled:opacity-45 [&amp;_button]:disabled:cursor-not-allowed [&amp;_button]:motion-safe:transition-colors [&amp;_button]:bg-primary-container [&amp;_button]:text-primary [&amp;_button]:hover:bg-surface-container"></div><button type="button" id="add-opening" class="min-h-12 min-w-11 border border-transparent rounded-xl py-4 px-6 cursor-pointer text-label font-[550] leading-[1.4] disabled:opacity-45 disabled:cursor-not-allowed motion-safe:transition-colors bg-primary-container text-primary hover:bg-surface-container">+ Окно или дверь</button>
       </details>
-      <div id="calc-specific" class="calculator-grid"></div>
-      <button type="button" id="calc-fill-seams" hidden>Взять длину швов по проёмам</button>
-      <p id="calc-method" class="calculator-note"></p>
-      <p id="calc-result" role="status" aria-live="polite">Введите размеры комнаты.</p>
-      <button type="button" id="calc-add" disabled>Добавить расчёт в смету</button>
-      <button type="button" id="close-calculator">Закрыть калькулятор</button>
+      <div id="calc-specific" class="calculator-grid grid grid-cols-2 gap-6 mb-6 max-[760px]:grid-cols-1 [&amp;_label]:grid [&amp;_label]:gap-2 [&amp;_label]:text-body-small [&amp;_label]:font-[550] [&amp;_label]:leading-normal [&amp;_label]:text-on-surface [&amp;_input]:w-full [&amp;_input]:min-h-12 [&amp;_input]:min-w-11 [&amp;_input]:bg-surface [&amp;_input]:text-on-surface [&amp;_input]:border [&amp;_input]:border-outline [&amp;_input]:rounded-md [&amp;_input]:py-4 [&amp;_input]:px-4 [&amp;_input]:text-brand [&amp;_input]:leading-[1.4] [&amp;_input]:placeholder:text-on-surface-variant [&amp;_input]:placeholder:opacity-100 [&amp;_input]:hover:border-on-surface-variant [&amp;_input]:motion-safe:transition-colors"></div>
+      <button type="button" id="calc-fill-seams" hidden class="min-h-12 min-w-11 border border-transparent rounded-xl py-4 px-6 cursor-pointer text-label font-[550] leading-[1.4] disabled:opacity-45 disabled:cursor-not-allowed motion-safe:transition-colors bg-primary-container text-primary hover:bg-surface-container mb-4">Взять длину швов по проёмам</button>
+      <p id="calc-method" class="calculator-note text-on-surface-variant text-label-small leading-[1.7] my-4"></p>
+      <p id="calc-result" role="status" aria-live="polite" class="p-6 bg-surface-container rounded-lg whitespace-pre-line text-body leading-[1.8] my-6">Введите размеры комнаты.</p>
+      <button type="button" id="calc-add" disabled class="min-h-12 min-w-11 border border-transparent rounded-xl py-4 px-6 cursor-pointer text-label font-[550] leading-[1.4] disabled:opacity-45 disabled:cursor-not-allowed motion-safe:transition-colors bg-primary text-on-primary hover:bg-primary-hover">Добавить расчёт в смету</button>
+      <button type="button" id="close-calculator" class="min-h-12 min-w-11 border border-transparent rounded-xl py-4 px-6 cursor-pointer text-label font-[550] leading-[1.4] disabled:opacity-45 disabled:cursor-not-allowed motion-safe:transition-colors bg-primary-container text-primary hover:bg-surface-container mt-2">Закрыть калькулятор</button>
     </section>
-    <section id="estimate-card" class="card" aria-labelledby="items-title">
-      <div class="section-intro screen-only"><div><p class="section-kicker">ВАШ ПРОЕКТ</p><h2>Детали решают всё.</h2></div><span class="local-badge">Без отправки данных</span></div>
-      <div class="document-fields">
-        <label>Номер сметы<input id="estimate-number" type="text" value="1"></label>
-        <label>Дата сметы<input id="estimate-date" type="date"></label>
+    <section id="estimate-card" class="card bg-surface border border-outline-variant rounded-xl p-10 shadow-level-2 max-[760px]:px-4 max-[760px]:py-6 max-[760px]:rounded-lg" aria-labelledby="items-title">
+      <div class="section-intro screen-only flex items-center justify-between gap-6 mb-10 max-[760px]:items-start max-[760px]:flex-col max-[760px]:gap-4 max-[760px]:mb-8 [&amp;_h2]:text-headline [&amp;_h2]:m-0 max-[760px]:[&amp;_h2]:text-headline-mobile"><div><p class="section-kicker text-on-surface-variant text-kicker font-[650] tracking-[.13em] mt-0 mb-2">ВАШ ПРОЕКТ</p><h2 class="text-title mt-0 mb-6">Детали решают всё.</h2></div><span class="local-badge text-caption text-on-surface-variant border border-outline-variant rounded-xl py-2 px-4 whitespace-nowrap">Без отправки данных</span></div>
+      <div class="document-fields grid grid-cols-2 gap-6 mb-8 max-w-[560px] max-[760px]:grid-cols-1">
+        <label class="grid gap-2 text-body-small leading-normal font-[550] text-on-surface">Номер сметы<input id="estimate-number" type="text" value="1" class="w-full min-h-12 min-w-11 bg-surface text-on-surface border border-outline rounded-md py-4 px-4 text-brand leading-[1.4] placeholder:text-on-surface-variant placeholder:opacity-100 hover:border-on-surface-variant motion-safe:transition-colors"></label>
+        <label class="grid gap-2 text-body-small leading-normal font-[550] text-on-surface">Дата сметы<input id="estimate-date" type="date" class="w-full min-h-12 min-w-11 bg-surface text-on-surface border border-outline rounded-md py-4 px-4 text-brand leading-[1.4] placeholder:text-on-surface-variant placeholder:opacity-100 hover:border-on-surface-variant motion-safe:transition-colors"></label>
       </div>
-      <h2 class="print-title">Смета № <span id="print-number"></span> от <span id="print-date"></span></h2>
-      <p class="print-brand">МЕГАСТРОЙ — магазин строительных товаров</p>
-      <div class="requisites">
-        <label>Исполнитель — реквизиты<textarea id="supplier" rows="3" placeholder="Название, ИИН/БИН, адрес, контакты"></textarea></label>
-        <label>Заказчик — реквизиты<textarea id="client" rows="3" placeholder="Название или ФИО, ИИН/БИН, контакты"></textarea></label>
+      <h2 class="print-title hidden">Смета № <span id="print-number"></span> от <span id="print-date"></span></h2>
+      <p class="print-brand hidden">МЕГАСТРОЙ — магазин строительных товаров</p>
+      <div class="requisites grid grid-cols-2 gap-6 pb-8 mb-8 border-b border-outline-variant max-[760px]:grid-cols-1">
+        <label class="grid gap-2 text-body-small leading-normal font-[550] text-on-surface">Исполнитель — реквизиты<textarea id="supplier" rows="3" placeholder="Название, ИИН/БИН, адрес, контакты" class="w-full min-w-11 bg-surface text-on-surface border border-outline rounded-md py-4 px-4 text-brand leading-[1.4] placeholder:text-on-surface-variant placeholder:opacity-100 hover:border-on-surface-variant motion-safe:transition-colors resize-y min-h-26"></textarea></label>
+        <label class="grid gap-2 text-body-small leading-normal font-[550] text-on-surface">Заказчик — реквизиты<textarea id="client" rows="3" placeholder="Название или ФИО, ИИН/БИН, контакты" class="w-full min-w-11 bg-surface text-on-surface border border-outline rounded-md py-4 px-4 text-brand leading-[1.4] placeholder:text-on-surface-variant placeholder:opacity-100 hover:border-on-surface-variant motion-safe:transition-colors resize-y min-h-26"></textarea></label>
       </div>
-      <div class="items-heading screen-only"><h2 id="items-title">Материалы и стоимость</h2><p>Выберите из каталога или добавьте своё. Цены учебные.</p></div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">Наименование</th><th scope="col">Количество / ед.</th><th scope="col">Цена за ед.</th><th scope="col">Сумма</th><th scope="col"><span class="sr-only">Действия</span></th></tr></thead>
+      <div class="items-heading screen-only mb-6 [&amp;_h2]:mb-2 [&amp;_p]:text-on-surface-variant [&amp;_p]:text-body-small [&amp;_p]:leading-normal [&amp;_p]:m-0"><h2 id="items-title" class="text-title mt-0 mb-6">Материалы и стоимость</h2><p class="my-4">Выберите из каталога или добавьте своё. Цены учебные.</p></div>
+      <div class="table-wrap max-[760px]:overflow-x-auto">
+        <table class="w-full border-collapse text-left text-body max-[760px]:min-w-[680px] [&amp;_input]:text-body [&amp;_input]:px-2 [&amp;_input]:py-4">
+          <thead><tr><th scope="col" class="py-4 px-2 text-caption text-on-surface-variant font-[550] border-b border-outline-variant first:pl-0">Наименование</th><th scope="col" class="py-4 px-2 text-caption text-on-surface-variant font-[550] border-b border-outline-variant first:pl-0">Количество / ед.</th><th scope="col" class="py-4 px-2 text-caption text-on-surface-variant font-[550] border-b border-outline-variant first:pl-0">Цена за ед.</th><th scope="col" class="py-4 px-2 text-caption text-on-surface-variant font-[550] border-b border-outline-variant first:pl-0">Сумма</th><th scope="col" class="py-4 px-2 text-caption text-on-surface-variant font-[550] border-b border-outline-variant first:pl-0"><span class="sr-only">Действия</span></th></tr></thead>
           <tbody id="items"></tbody>
         </table>
       </div>
-      <div class="item-actions screen-only">
-        <button type="button" id="add-item">+ Добавить позицию</button>
-        <button type="button" id="clear-names">Очистить форму</button>
+      <div class="item-actions screen-only flex flex-wrap gap-4 mt-6">
+        <button type="button" id="add-item" class="min-h-12 min-w-11 border rounded-xl py-4 px-6 cursor-pointer text-label font-[550] leading-[1.4] disabled:opacity-45 disabled:cursor-not-allowed motion-safe:transition-colors bg-transparent border-outline-variant text-primary hover:bg-surface-container">+ Добавить позицию</button>
+        <button type="button" id="clear-names" class="min-h-12 min-w-11 border border-transparent rounded-xl py-4 px-6 cursor-pointer text-label font-[550] leading-[1.4] disabled:opacity-45 disabled:cursor-not-allowed motion-safe:transition-colors bg-error text-on-error hover:bg-error-hover">Очистить форму</button>
       </div>
-      <div class="settings">
-        <label>Скидка, %<input id="discount" type="text" inputmode="decimal" value="0"></label>
-        <label>НДС, %<input id="vat" type="text" inputmode="decimal" value="0"></label>
-        <label>Валюта<select id="currency"><option>₸</option><option>₽</option><option>$</option><option>€</option></select></label>
+      <div class="settings grid grid-cols-3 gap-6 bg-surface-container rounded-lg mt-8 p-6 max-[760px]:gap-4 max-[760px]:p-4 max-[760px]:grid-cols-1">
+        <label class="grid gap-2 text-body-small leading-normal font-[550] text-on-surface">Скидка, %<input id="discount" type="text" inputmode="decimal" value="0" class="w-full min-h-12 min-w-11 bg-surface text-on-surface border border-outline rounded-md py-4 px-4 text-brand leading-[1.4] placeholder:text-on-surface-variant placeholder:opacity-100 hover:border-on-surface-variant motion-safe:transition-colors"></label>
+        <label class="grid gap-2 text-body-small leading-normal font-[550] text-on-surface">НДС, %<input id="vat" type="text" inputmode="decimal" value="0" class="w-full min-h-12 min-w-11 bg-surface text-on-surface border border-outline rounded-md py-4 px-4 text-brand leading-[1.4] placeholder:text-on-surface-variant placeholder:opacity-100 hover:border-on-surface-variant motion-safe:transition-colors"></label>
+        <label class="grid gap-2 text-body-small leading-normal font-[550] text-on-surface">Валюта<select id="currency" class="w-full min-h-12 min-w-11 bg-surface text-on-surface border border-outline rounded-md py-4 px-4 text-brand leading-[1.4] placeholder:text-on-surface-variant placeholder:opacity-100 hover:border-on-surface-variant motion-safe:transition-colors"><option>₸</option><option>₽</option><option>$</option><option>€</option></select></label>
       </div>
-      <dl class="totals" aria-live="polite" aria-atomic="true">
-        <div><dt>Сумма</dt><dd id="subtotal">0 ₸</dd></div>
-        <div id="discount-row" hidden><dt>Скидка</dt><dd id="discount-amount"></dd></div>
-        <div id="discounted-row" hidden><dt>Сумма со скидкой</dt><dd id="discounted"></dd></div>
-        <div id="vat-row" hidden><dt>НДС</dt><dd id="vat-amount"></dd></div>
-        <div class="grand-total"><dt>Итого к оплате</dt><dd id="total">0 ₸</dd></div>
+      <dl class="totals max-w-[430px] mt-8 mb-0 ml-auto mr-0 max-[760px]:max-w-full [:where(&amp;)&gt;div]:flex [:where(&amp;)&gt;div]:justify-between [:where(&amp;)&gt;div]:gap-6 [:where(&amp;)&gt;div]:py-2 [:where(&amp;)&gt;div]:text-body [:where(&amp;)&gt;div]:text-on-surface-variant max-[760px]:[:where(&amp;)&gt;div]:text-body-small [&amp;&gt;div[hidden]]:hidden" aria-live="polite" aria-atomic="true">
+        <div><dt>Сумма</dt><dd id="subtotal" class="m-0 text-on-surface font-[550] text-right tabular-nums whitespace-nowrap">0 ₸</dd></div>
+        <div id="discount-row" hidden><dt>Скидка</dt><dd id="discount-amount" class="m-0 text-on-surface font-[550] text-right tabular-nums whitespace-nowrap"></dd></div>
+        <div id="discounted-row" hidden><dt>Сумма со скидкой</dt><dd id="discounted" class="m-0 text-on-surface font-[550] text-right tabular-nums whitespace-nowrap"></dd></div>
+        <div id="vat-row" hidden><dt>НДС</dt><dd id="vat-amount" class="m-0 text-on-surface font-[550] text-right tabular-nums whitespace-nowrap"></dd></div>
+        <div class="grand-total border-t border-outline-variant pt-6 mt-4 items-baseline text-on-surface font-semibold [&amp;_dd]:text-total max-[760px]:[&amp;_dd]:text-headline-mobile"><dt>Итого к оплате</dt><dd id="total" class="m-0 text-on-surface font-[550] text-right tabular-nums whitespace-nowrap">0 ₸</dd></div>
       </dl>
-      <p id="amount-words" class="amount-words" hidden></p>
-      <label class="comment">Комментарий<textarea id="comment" rows="3" placeholder="Сроки, условия оплаты"></textarea></label>
-      <p class="signature">Подпись ____________________</p>
-      <div class="estimate-actions">
-      <button type="button" id="save-pdf">Сохранить PDF</button>
-      <div class="draft-actions">
-        <button type="button" id="copy-whatsapp">Скопировать для WhatsApp</button>
-        <button type="button" id="new-estimate">Новая смета</button>
+      <p id="amount-words" class="amount-words max-w-[430px] mt-4 mb-0 ml-auto mr-0 text-body-small leading-[1.6] text-on-surface [overflow-wrap:anywhere]" hidden></p>
+      <label class="comment mt-8 mb-8 grid gap-2 text-body-small leading-normal font-[550] text-on-surface">Комментарий<textarea id="comment" rows="3" placeholder="Сроки, условия оплаты" class="w-full min-w-11 bg-surface text-on-surface border border-outline rounded-md py-4 px-4 text-brand leading-[1.4] placeholder:text-on-surface-variant placeholder:opacity-100 hover:border-on-surface-variant motion-safe:transition-colors resize-y min-h-26"></textarea></label>
+      <p class="signature hidden">Подпись ____________________</p>
+      <div class="estimate-actions flex items-center justify-between gap-4 flex-wrap border-t border-outline-variant pt-8 max-[760px]:items-stretch max-[760px]:flex-col">
+      <button type="button" id="save-pdf" class="min-h-12 min-w-11 border border-transparent rounded-xl py-4 px-6 cursor-pointer text-label font-[550] leading-[1.4] disabled:opacity-45 disabled:cursor-not-allowed motion-safe:transition-colors bg-primary text-on-primary hover:bg-primary-hover">Сохранить PDF</button>
+      <div class="draft-actions flex flex-wrap gap-2 max-[760px]:flex-col">
+        <button type="button" id="copy-whatsapp" class="min-h-12 min-w-11 border border-transparent rounded-xl py-4 px-6 cursor-pointer text-label font-[550] leading-[1.4] disabled:opacity-45 disabled:cursor-not-allowed motion-safe:transition-colors bg-primary-container text-primary hover:bg-surface-container">Скопировать для WhatsApp</button>
+        <button type="button" id="new-estimate" class="min-h-12 min-w-11 border border-transparent rounded-xl py-4 px-6 cursor-pointer text-label font-[550] leading-[1.4] disabled:opacity-45 disabled:cursor-not-allowed motion-safe:transition-colors bg-transparent text-on-surface-variant hover:bg-surface-container">Новая смета</button>
       </div>
       </div>
-      <p id="copy-status" role="status" aria-live="polite"></p>
+      <p id="copy-status" role="status" aria-live="polite" class="text-body-small leading-[1.6] my-4 empty:hidden"></p>
       <div id="manual-copy" hidden>
-        <label>Скопируйте текст вручную<textarea id="share-text" rows="8" readonly></textarea></label>
+        <label class="grid gap-2 text-body-small leading-normal font-[550] text-on-surface">Скопируйте текст вручную<textarea id="share-text" rows="8" readonly class="w-full min-w-11 bg-surface text-on-surface border border-outline rounded-md py-4 px-4 text-brand leading-[1.4] placeholder:text-on-surface-variant placeholder:opacity-100 hover:border-on-surface-variant motion-safe:transition-colors resize-y min-h-26"></textarea></label>
       </div>
-      <p id="storage-status" role="status"></p>
-      <p class="print-help">В окне печати выберите «Сохранить как PDF». Для чистого документа отключите колонтитулы браузера.</p>
+      <p id="storage-status" role="status" class="text-body-small leading-[1.6] my-4 empty:hidden"></p>
+      <p class="print-help text-on-surface-variant text-label-small leading-[1.7] mt-4 mb-0">В окне печати выберите «Сохранить как PDF». Для чистого документа отключите колонтитулы браузера.</p>
     </section>
-    <footer class="privacy"><span>МЕГАСТРОЙ · Сметчик</span><p>Данные остаются в вашем браузере.<br>Смена валюты меняет только знак, без пересчёта курса.</p></footer>
+    <footer class="privacy flex justify-between items-start gap-6 text-on-surface-variant text-caption leading-[1.6] mt-8 max-[760px]:flex-col max-[760px]:gap-2 [&amp;&gt;span]:font-semibold [&amp;_p]:m-0 [&amp;_p]:text-right max-[760px]:[&amp;_p]:text-left"><span>МЕГАСТРОЙ · Сметчик</span><p class="my-4">Данные остаются в вашем браузере.<br>Смена валюты меняет только знак, без пересчёта курса.</p></footer>
   </main>
   <template id="item-template">
     <tr>
-      <td><input class="name" type="text" list="materials" autocomplete="off" aria-label="Наименование позиции" placeholder="Выберите или введите товар"></td>
-      <td><input class="quantity" type="text" inputmode="decimal" aria-label="Количество" value="1"><input class="unit" type="text" aria-label="Единица измерения" value="шт"></td>
-      <td><input class="price" type="text" inputmode="decimal" aria-label="Цена" placeholder="0"></td>
-      <td class="line-total">0 ₸</td>
-      <td><button class="remove" type="button" aria-label="Удалить позицию">Удалить</button></td>
+      <td class="py-4 px-2 border-b border-outline-variant align-middle first:w-[38%] first:pl-0 last:pr-0 [&amp;:nth-child(2)]:w-[14%] [&amp;:nth-child(3)]:w-[18%]"><input class="name w-full min-h-12 min-w-11 bg-surface text-on-surface border border-outline rounded-md py-4 px-4 text-brand leading-[1.4] placeholder:text-on-surface-variant placeholder:opacity-100 hover:border-on-surface-variant motion-safe:transition-colors" type="text" list="materials" autocomplete="off" aria-label="Наименование позиции" placeholder="Выберите или введите товар"></td>
+      <td class="py-4 px-2 border-b border-outline-variant align-middle first:w-[38%] first:pl-0 last:pr-0 [&amp;:nth-child(2)]:w-[14%] [&amp;:nth-child(3)]:w-[18%]"><input class="quantity w-full min-h-12 min-w-11 bg-surface text-on-surface border border-outline rounded-md py-4 px-4 text-brand leading-[1.4] placeholder:text-on-surface-variant placeholder:opacity-100 hover:border-on-surface-variant motion-safe:transition-colors" type="text" inputmode="decimal" aria-label="Количество" value="1"><input class="unit mt-2 text-on-surface-variant w-full min-h-12 min-w-11 bg-surface border border-outline rounded-md py-4 px-4 text-brand leading-[1.4] placeholder:text-on-surface-variant placeholder:opacity-100 hover:border-on-surface-variant motion-safe:transition-colors" type="text" aria-label="Единица измерения" value="шт"></td>
+      <td class="py-4 px-2 border-b border-outline-variant align-middle first:w-[38%] first:pl-0 last:pr-0 [&amp;:nth-child(2)]:w-[14%] [&amp;:nth-child(3)]:w-[18%]"><input class="price w-full min-h-12 min-w-11 bg-surface text-on-surface border border-outline rounded-md py-4 px-4 text-brand leading-[1.4] placeholder:text-on-surface-variant placeholder:opacity-100 hover:border-on-surface-variant motion-safe:transition-colors" type="text" inputmode="decimal" aria-label="Цена" placeholder="0"></td>
+      <td class="line-total tabular-nums whitespace-nowrap py-4 px-2 border-b border-outline-variant align-middle first:w-[38%] first:pl-0 last:pr-0 [&amp;:nth-child(2)]:w-[14%] [&amp;:nth-child(3)]:w-[18%]">0 ₸</td>
+      <td class="py-4 px-2 border-b border-outline-variant align-middle first:w-[38%] first:pl-0 last:pr-0 [&amp;:nth-child(2)]:w-[14%] [&amp;:nth-child(3)]:w-[18%]"><button class="remove min-h-12 min-w-11 border border-transparent rounded-xl cursor-pointer font-[550] leading-[1.4] disabled:opacity-45 disabled:cursor-not-allowed motion-safe:transition-colors bg-transparent text-error text-label-small p-4 hover:bg-surface-container" type="button" aria-label="Удалить позицию">Удалить</button></td>
     </tr>
   </template>
   <datalist id="materials"></datalist>
